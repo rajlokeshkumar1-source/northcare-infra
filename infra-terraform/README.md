@@ -51,7 +51,7 @@ Internet ──► IGW ─────────►  │ 10.0.1.0/24   │    
 
 | Tool | Minimum Version | Install |
 |------|----------------|---------|
-| Terraform | 1.6.0 | https://developer.hashicorp.com/terraform/install |
+| Terraform | 1.6.0 | https://www.terraform.io/downloads |
 | AWS CLI | 2.x | https://aws.amazon.com/cli/ |
 | kubectl | 1.29+ | https://kubernetes.io/docs/tasks/tools/ |
 | helm | 3.x | https://helm.sh/docs/intro/install/ |
@@ -166,7 +166,7 @@ PostgreSQL 15.4 on `db.t3.micro` with:
 
 Generic reusable module that creates an IAM role with an OIDC-scoped trust policy restricted to a **single Kubernetes namespace + service account**. Use once per microservice:
 
-```hcl
+```terraform
 module "billing_irsa" {
   source = "../../modules/iam-irsa"
 
@@ -297,10 +297,10 @@ infra-terraform/
 
 ## Migrating to Terraform Cloud
 
-1. Create a workspace named `northcare-dev` in your HCP Terraform organisation.
+1. Create a workspace named `northcare-dev` in your Terraform Cloud organisation.
 2. In `environments/dev/providers.tf`, replace the `backend "local" {}` block with:
 
-```hcl
+```terraform
 cloud {
   organization = "northcare"
   workspaces {

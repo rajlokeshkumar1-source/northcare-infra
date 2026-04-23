@@ -30,7 +30,7 @@ terraform {
 
   # ── Local backend (default for dev) ─────────────────────────────────────────
   # State is stored in terraform.tfstate in this directory.
-  # To migrate to Terraform Cloud / HCP Terraform, replace this block with:
+  # To migrate to Terraform Cloud, replace this block with:
   #
   # cloud {
   #   organization = "northcare"
